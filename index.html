@@ -125,21 +125,33 @@ section.panel { display: flex; flex-direction: column; gap: 10px; }
 .countdown { font-family: var(--f-display); font-size: 140px; font-weight: 800; color: var(--accent); }
 
 /* プレイ中は画面を広く・大きく使う */
-body.playing .wrap { max-width: 1180px; padding-block: 16px 24px; gap: 14px; }
+/* ウィンドウ全体を使い、文字はウィンドウの大きさに合わせて拡大する */
+body.playing .wrap { max-width: none; min-height: 100vh; min-height: 100dvh; padding: 10px clamp(10px, 1.5vw, 24px) 10px; gap: 10px; }
 body.playing header.top { display: none; }
-body.playing .hud b { font-size: 28px; }
-body.playing .hud small { font-size: 13px; }
-body.playing .hud .tag { font-size: 15px; }
-body.playing .bar { height: 6px; }
-body.playing .card { min-height: max(420px, calc(100vh - 190px)); padding: 40px 24px 32px; gap: 20px; }
-body.playing .q { font-size: clamp(64px, 13vw, 150px); }
-body.playing .q.en { font-size: clamp(36px, 7vw, 88px); }
-body.playing .q.ja { font-size: clamp(34px, 6vw, 68px); }
-body.playing .roma, body.playing .typed { font-size: clamp(22px, 3vw, 34px); }
-body.playing .kana { font-size: clamp(24px, 3vw, 36px); }
-body.playing .meaning { font-size: clamp(16px, 1.8vw, 22px); }
-body.playing .slots { font-size: clamp(28px, 5vw, 56px); }
-body.playing .playfoot { font-size: 14px; }
+body.playing #play { flex: 1; min-height: 0; }
+body.playing .hud { gap: clamp(18px, 3vw, 48px); }
+body.playing .hud b { font-size: clamp(26px, 4.5vmin, 48px); }
+body.playing .hud small { font-size: clamp(12px, 1.6vmin, 17px); }
+body.playing .hud .tag { font-size: clamp(14px, 2vmin, 22px); }
+body.playing .bar { height: 8px; }
+body.playing .card { flex: 1; min-height: 300px; padding: 32px 24px; gap: 3vmin; }
+body.playing .q { font-size: clamp(56px, min(24vmin, calc(80vw / var(--len, 4))), 300px); }
+body.playing .q.en { font-size: clamp(26px, min(12vmin, calc(150vw / var(--len, 10))), 160px); }
+body.playing .q.ja { font-size: clamp(36px, 10vmin, 120px); }
+body.playing .roma, body.playing .typed { font-size: clamp(24px, 6vmin, 64px); }
+body.playing .kana { font-size: clamp(26px, 6vmin, 64px); }
+body.playing .meaning { font-size: clamp(18px, 3.4vmin, 38px); }
+body.playing .slots { font-size: clamp(22px, min(9vmin, calc(95vw / var(--len, 10))), 100px); letter-spacing: .15em; }
+body.playing .timeout { font-size: clamp(20px, 4vmin, 40px); }
+body.playing .playfoot { font-size: 15px; }
+body.playing .playfoot .btn.ghost { font-size: 16px; padding: 12px 22px; }
+body.playing .countdown { font-size: clamp(120px, 34vmin, 360px); }
+body.playing .ground { padding: 2.5vmin 20px 3vmin; gap: 1.5vmin; }
+body.playing .ground .lim { width: min(640px, 80%); height: 8px; }
+body.playing .drop .q { font-size: clamp(44px, min(15vmin, calc(60vw / var(--len, 4))), 190px); }
+body.playing .drop .py { font-size: clamp(16px, 3.2vmin, 32px); }
+body.playing .drop { padding: .6vmin 3vmin 1.2vmin; border-width: 3px; box-shadow: 6px 6px 0 var(--ink); }
+body.playing .drop.danger { box-shadow: 6px 6px 0 var(--miss); }
 .q.zh, .mhead .w.zh, .lv.zh .s { font-family: var(--f-zh); font-weight: 900; }
 .q .sp, .slots .sp { display: inline-block; min-width: .5em; }
 .q.en .c.sp { background: var(--miss-soft); }
@@ -147,7 +159,7 @@ body.playing .playfoot { font-size: 14px; }
 /* 落下（漢字・中国語） */
 .card.fall { justify-content: stretch; align-items: stretch; padding: 0; overflow: hidden; }
 .card.fall #stage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.sky { position: relative; flex: 1; min-height: 260px; background-image:
+.sky { position: relative; flex: 1; min-height: 170px; background-image:
   repeating-linear-gradient(to bottom, transparent 0 63px, var(--grid) 63px 64px); }
 .drop { position: absolute; left: 50%; transform: translate(-50%, 0); white-space: nowrap; background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 6px 22px 10px; box-shadow: 4px 4px 0 var(--ink); }
 .drop .q { padding: 0; background: transparent; }
@@ -157,6 +169,28 @@ body.playing .playfoot { font-size: 14px; }
 .ground .lim { width: min(420px, 80%); height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .ground .lim i { display: block; height: 100%; background: var(--accent); }
 .ground .lim i.danger { background: var(--miss); }
+.qlabel { color: var(--muted); font-weight: 700; letter-spacing: .08em; font-size: clamp(14px, 2.4vmin, 24px); }
+.ans { font-family: var(--f-mono); font-size: 26px; min-height: 1.5em; min-width: 6em; border-bottom: 3px solid var(--accent); padding: 0 .3em .1em; overflow-wrap: anywhere; max-width: 100%; }
+.kana-ans { font-family: var(--f-display); font-weight: 800; }
+.ans-sub { color: var(--muted); font-family: var(--f-mono); font-size: 15px; min-height: 1.4em; }
+.caret { display: inline-block; width: .08em; min-width: 2px; height: 1em; background: var(--accent); vertical-align: -.12em; margin-left: .04em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.py { font-family: var(--f-mono); color: var(--accent); font-size: clamp(18px, 4vmin, 40px); text-align: center; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4vmin; width: min(1000px, 100%); }
+.choice { font: inherit; font-weight: 700; font-size: clamp(16px, 3vmin, 30px); text-align: left; display: flex; gap: .6em; align-items: center; background: var(--bg); color: var(--ink); border: 2px solid var(--line); border-radius: 12px; padding: 1.4vmin 1.2em; min-height: 52px; cursor: pointer; }
+.choice:hover { border-color: var(--accent); }
+.choice kbd { font-family: var(--f-mono); font-size: .8em; color: var(--surface); background: var(--accent); border-radius: 6px; padding: 0 .45em; flex: none; }
+.fb { display: flex; flex-direction: column; align-items: center; gap: 2vmin; text-align: center; }
+.judge { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, 9vmin, 96px); line-height: 1; }
+.judge.ok { color: var(--ok); }
+.judge.ng { color: var(--miss); }
+.yours { color: var(--miss); background: var(--miss-soft); border-radius: 8px; padding: 4px 14px; font-size: clamp(15px, 2.6vmin, 26px); }
+.fbnext { color: var(--muted); font-size: 13px; }
+body.playing .ans { font-size: clamp(26px, 7vmin, 72px); }
+body.playing .ans-sub { font-size: clamp(14px, 2.4vmin, 24px); }
+body.playing .fbq { font-size: clamp(48px, min(16vmin, calc(70vw / var(--len, 4))), 200px); }
+body.playing .q.en.fbq { font-size: clamp(26px, min(9vmin, calc(120vw / var(--len, 10))), 120px); }
+@media (max-width: 640px) { .choices { grid-template-columns: minmax(0, 1fr); } }
 .timeout { color: var(--miss); font-weight: 800; font-size: 20px; letter-spacing: .1em; }
 
 /* result */
@@ -196,7 +230,7 @@ body.playing .playfoot { font-size: 14px; }
 
 <div class="wrap">
   <header class="top">
-    <h1 class="brand">言語道場<small>漢字・英語・中国語のタイピング</small></h1>
+    <h1 class="brand">言語道場<small>漢字・英語・中国語の問題に答える</small></h1>
     <span class="seal" aria-hidden="true">言</span>
   </header>
 
@@ -205,17 +239,17 @@ body.playing .playfoot { font-size: 14px; }
     <section class="panel">
       <h2>種目</h2>
       <div class="seg" id="catSeg">
-        <button type="button" data-cat="kanji"><b>漢字</b><span>落ちてくる漢字の読みを打つ</span></button>
-        <button type="button" data-cat="en"><b>英語</b><span>英単語・熟語を打つ</span></button>
-        <button type="button" data-cat="zh"><b>中国語</b><span>落ちてくる中国語をピンインで打つ</span></button>
+        <button type="button" data-cat="kanji"><b>漢字</b><span>漢字の読みを答える</span></button>
+        <button type="button" data-cat="en"><b>英語</b><span>英単語・熟語を答える</span></button>
+        <button type="button" data-cat="zh"><b>中国語</b><span>中国語の意味を4択で答える</span></button>
       </div>
       <div class="seg" id="setSeg">
         <button type="button" data-set="general"><b>一般</b><span>中学〜英検1級の英単語</span></button>
         <button type="button" data-set="toeic"><b>TOEIC</b><span>TOEICに出る単語・熟語のみ</span></button>
       </div>
       <div class="seg" id="enSeg">
-        <button type="button" data-en="copy"><b>英単語の入力</b><span>表示された英単語を打つ</span></button>
-        <button type="button" data-en="meaning"><b>英単語の意味</b><span>日本語の意味から英単語を打つ</span></button>
+        <button type="button" data-en="meaning"><b>意味から答える</b><span>日本語の意味を見て英語を答える</span></button>
+        <button type="button" data-en="copy"><b>書き写し（練習）</b><span>表示された英語をそのまま打つ</span></button>
       </div>
     </section>
     <section class="panel">
@@ -236,9 +270,9 @@ body.playing .playfoot { font-size: 14px; }
   <div id="play" hidden style="flex-direction:column;gap:14px">
     <div class="hud">
       <div><small>問題</small><b id="hProg">1/10</b></div>
-      <div><small>ミス</small><b id="hMiss">0</b></div>
+      <div><small>正解</small><b id="hOk">0</b></div>
+      <div><small>不正解</small><b id="hNg">0</b></div>
       <div><small>時間</small><b id="hTime">0.0</b></div>
-      <div><small>打鍵/分</small><b id="hKpm">0</b></div>
       <span class="tag" id="hTag"></span>
     </div>
     <div class="bar"><i id="hBar"></i></div>
@@ -247,8 +281,9 @@ body.playing .playfoot { font-size: 14px; }
       <div id="stage"></div>
     </div>
     <div class="playfoot">
-      <span id="footHint">全角・半角どちらのままでも入力できます</span>
+      <span id="footHint">答えを入力して Enter で解答（Backspace で消せます・全角半角どちらでも可）</span>
       <div class="actions">
+        <button class="btn ghost" id="answerBtn" type="button">解答<kbd>Enter</kbd></button>
         <button class="btn ghost" id="skipBtn" type="button">わからない<kbd>Esc</kbd></button>
         <button class="btn ghost" id="quitBtn" type="button">やめる</button>
       </div>
@@ -336,7 +371,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-const DEF = { cat: 'kanji', enSet: 'general', enMode: 'copy', level: 1, showMeaning: true, showHint: true, zhMeaning: false, fall: true, count: 10 };
+const DEF = { cat: 'kanji', enSet: 'general', enMode: 'meaning', level: 1, showMeaning: true, showHint: true, zhPinyin: false, fall: true, count: 10 };
 let S = Object.assign({}, DEF, store.get('dojo.settings', {}));
 if (![10,20,30,50].includes(S.count)) S.count = 10;
 if (!['kanji','en','zh'].includes(S.cat)) S.cat = 'kanji';
@@ -352,7 +387,7 @@ function modeKey() {
 function modeLabel() {
   if (S.cat === 'kanji') return '漢字';
   if (S.cat === 'zh') return '中国語';
-  return (S.enSet === 'toeic' ? 'TOEIC・' : '英語・') + (S.enMode === 'copy' ? '入力' : '意味');
+  return (S.enSet === 'toeic' ? 'TOEIC・' : '英語・') + (S.enMode === 'copy' ? '書き写し' : '意味から答える');
 }
 function srcData() { return S.cat === 'kanji' ? KANJI : S.cat === 'zh' ? ZH : (S.enSet === 'toeic' ? TOEIC : ENG); }
 const falling = () => S.cat !== 'en' && S.fall;
@@ -378,20 +413,20 @@ function renderSetup() {
     <div class="opt ${dis ? 'disabled' : ''}"><label for="${id}">${title}<span>${sub}</span></label>
     <input class="switch" type="checkbox" id="${id}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}></div>`;
   if (S.cat === 'kanji') {
-    o += sw('optFall', '落下', '漢字が上から落ちてきます。下の線に着く前に読みを打ち切りましょう', S.fall);
+    o += sw('optFall', '落下（制限時間）', '問題が上から落ちてきます。下の線に着く前に読みを答えましょう', S.fall);
   } else if (S.cat === 'zh') {
-    o += sw('optFall', '落下', '中国語が上から落ちてきます。下の線に着く前にピンインを打ち切りましょう（声調なし・ü は v）', S.fall);
-    o += sw('optZhMeaning', '日本語の意味を表示', '中国語の下に日本語の意味を出します', S.zhMeaning);
+    o += sw('optFall', '落下（制限時間）', '問題が上から落ちてきます。下の線に着く前に意味を選びましょう', S.fall);
+    o += sw('optZhPinyin', 'ピンインを表示', '問題の中国語の下に読み（ピンイン）を出します', S.zhPinyin);
   } else if (S.enMode === 'copy') {
     o += sw('optMeaning', '意味を表示', '英単語の下に日本語の意味を出します', S.showMeaning);
   } else {
-    o += sw('optHint', 'ヒント', '頭文字と文字数を表示します', S.showHint);
+    o += sw('optHint', 'ヒント', '解答欄に頭文字と文字数を表示します', S.showHint);
   }
   o += `<div class="opt"><label>問題数<span>各レベル50問から出題（50は全問）</span></label>
     <div class="count">${[10,20,30,50].map(n => `<button type="button" data-count="${n}" aria-pressed="${S.count === n}">${n}</button>`).join('')}</div></div>`;
   $('opts').innerHTML = o;
   const best = store.get('dojo.best', {})[modeKey() + '-' + S.level];
-  $('bestLine').textContent = best ? `自己ベスト：ランク ${best.rank} ／ ${best.kpm} 打鍵/分 ／ 正確率 ${best.acc}%` : 'このレベルの記録はまだありません';
+  $('bestLine').textContent = best && best.ok != null ? `自己ベスト：ランク ${best.rank} ／ ${best.ok}/${best.n}問正解（正答率 ${best.acc}%）／ ${best.time}秒` : 'このレベルの記録はまだありません';
 }
 
 $('catSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.cat = b.dataset.cat; saveSettings(); renderSetup(); });
@@ -399,7 +434,7 @@ $('enSeg').addEventListener('click', e => { const b = e.target.closest('button')
 $('setSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.enSet = b.dataset.set; saveSettings(); renderSetup(); });
 $('levels').addEventListener('click', e => { const b = e.target.closest('.lv'); if (!b) return; S.level = +b.dataset.lv; saveSettings(); renderSetup(); });
 $('opts').addEventListener('change', e => {
-  const m = { optFall: 'fall', optZhMeaning: 'zhMeaning', optMeaning: 'showMeaning', optHint: 'showHint' };
+  const m = { optFall: 'fall', optZhPinyin: 'zhPinyin', optMeaning: 'showMeaning', optHint: 'showHint' };
   if (m[e.target.id]) { S[m[e.target.id]] = e.target.checked; saveSettings(); renderSetup(); }
 });
 $('opts').addEventListener('click', e => { const b = e.target.closest('[data-count]'); if (!b) return; S.count = +b.dataset.count; saveSettings(); renderSetup(); });
@@ -417,46 +452,98 @@ function show(name) {
 /* ============ ゲーム ============ */
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+// ローマ字 → ひらがな（入力中の答えを見せるため）
+const R2K = (() => {
+  const m = {};
+  for (const k in YO) for (const r of YO[k]) if (!m[r]) m[r] = k;
+  for (const k in T) for (const r of T[k]) if (!m[r]) m[r] = k;
+  return m;
+})();
+function toKana(s) {
+  let out = '', i = 0;
+  while (i < s.length) {
+    const c = s[i], nx = s[i + 1];
+    if (c === 'n' && nx === 'n') { out += 'ん'; i += 2; continue; }
+    if (c === 'n' && nx !== undefined && !/[aiueoy]/.test(nx)) { out += 'ん'; i++; continue; }
+    if (/[bcdfghjklmpqrstvwxyz]/.test(c) && nx === c) { out += 'っ'; i++; continue; }
+    if (c === 't' && s.startsWith('ch', i + 1)) { out += 'っ'; i++; continue; }
+    let hit = false;
+    for (let L = 4; L >= 1; L--) { const k = s.slice(i, i + L); if (R2K[k]) { out += R2K[k]; i += L; hit = true; break; } }
+    if (!hit) { out += c; i++; }
+  }
+  return out;
+}
+// 確定した答えの表示用（最後の n も「ん」にする）
+const toKanaFinal = s => toKana(/[^n]n$|^n$/.test(s) ? s + "n" : s);
+// 入力したローマ字が読みに合っているか（shi/si・n/nn など、どの打ち方でもよい）
+function matchUnits(units, s) {
+  const memo = new Map();
+  const f = (ui, p) => {
+    if (ui === units.length) return p === s.length;
+    const key = ui * 4096 + p;
+    if (memo.has(key)) return memo.get(key);
+    let r = false;
+    for (const o of units[ui].o) if (s.startsWith(o, p) && f(ui + 1, p + o.length)) { r = true; break; }
+    memo.set(key, r);
+    return r;
+  };
+  return f(0, 0);
+}
+
 function makeQ(item) {
-  const base = { item, miss: 0, missAt: {}, skipped: false, timeout: false, start: 0 };
+  const base = { item, input: '', result: '', start: 0 };
   if (S.cat === 'kanji') {
     const [w, r, m, n] = item;
     const units = tokenize(r);
-    return Object.assign(base, { w, r, m, n, units, ui: 0, buf: '', parts: [], len: units.map(u => u.o[0]).join('').length });
+    return Object.assign(base, { w, r, m, n, units, roma: units.map(u => u.o[0]).join(''), len: units.map(u => u.o[0]).join('').length });
   }
   if (S.cat === 'zh') {
+    // 中国語は意味を4択で答える（ほかの選択肢は同じレベルの別の語の意味）
     const [w, py, m, n] = item;
-    const t = pyKey(py);
-    return Object.assign(base, { w, py, m, n, t, pos: 0, len: t.length });
+    const others = shuffle([...new Set(ZH[S.level].list.map(x => x[2]).concat(ZH[Math.max(1, S.level - 1)].list.map(x => x[2])))].filter(x => x !== m)).slice(0, 3);
+    const choices = shuffle([m, ...others]);
+    return Object.assign(base, { w, py, m, n, t: pyKey(py), choices, correct: choices.indexOf(m), len: 5 });
   }
   const [w, m, p, ex, exj, n] = item;
-  return Object.assign(base, { w, t: w, m, p, ex, exj, n, pos: 0, len: w.length });
+  return Object.assign(base, { w, t: w, m, p, ex, exj, n, len: w.length });
 }
-// 落下にかかる時間（ミリ秒）：打つ文字数に応じて長くする
-const fallLimit = q => (3 + q.len * 0.45) * 1000;
+function judge(q) {
+  const s = q.input.trim();
+  if (S.cat === 'kanji') return matchUnits(q.units, s) || matchUnits(q.units, s + 'n');
+  if (S.cat === 'zh') return +q.input === q.correct;
+  return s.replace(/\s+/g, ' ') === q.w;
+}
+// 制限時間（ミリ秒）：考える時間＋答えの長さぶん
+const fallLimit = q => (5 + q.len * 0.55) * 1000;
 
 function activate() {
   const q = G.qs[G.qi];
   q.start = performance.now();
   q.limit = fallLimit(q);
+  G.lock = false; G.fb = false;
   renderQ();
 }
 
 function startGame(items) {
   const src = srcData()[S.level].list;
   const pick = items || shuffle(src).slice(0, S.count);
-  G = { qs: pick.map(makeQ), qi: 0, ok: 0, miss: 0, t0: 0, t1: 0, lock: true, review: !!items };
+  G = { qs: pick.map(makeQ), qi: 0, ok: 0, ng: 0, t0: 0, t1: 0, lock: true, fb: false, review: !!items };
   show('play');
   $('hTag').textContent = `${modeLabel()} ・ Lv.${S.level}`;
   $('card').className = 'card' + (S.cat !== 'en' && !falling() ? ' kanji' : '');
+  $('answerBtn').hidden = S.cat === 'zh';
+  $('footHint').textContent = S.cat === 'zh' ? '1〜4 のキーかクリックで意味を選んで答えます'
+    : TOUCH ? 'カードをタップするとキーボードが開きます。答えを入力して「解答」'
+    : '答えを入力して Enter で解答（Backspace で消せます・全角半角どちらでも可）';
   updateHud();
   let n = 3;
+  const g = G;
   const cd = () => {
-    if (screen !== 'play' || !G) return;
+    if (screen !== 'play' || G !== g) return;
     if (n > 0) { $('stage').innerHTML = `<div class="countdown">${n}</div>`; n--; setTimeout(cd, 550); }
     else {
       if (falling()) $('card').classList.add('fall');
-      G.lock = false; G.t0 = performance.now(); activate();
+      G.t0 = performance.now(); activate();
       clearInterval(tick); tick = setInterval(() => { updateHud(); fallStep(); }, 100);
       requestAnimationFrame(fallLoop);
     }
@@ -477,64 +564,90 @@ function focusSink() {
 function elapsed() { if (!G || !G.t0) return 0; return ((G.t1 || performance.now()) - G.t0) / 1000; }
 function updateHud() {
   if (!G) return;
-  const t = elapsed();
   $('hProg').textContent = `${Math.min(G.qi + 1, G.qs.length)}/${G.qs.length}`;
-  $('hMiss').textContent = G.miss;
-  $('hTime').textContent = t.toFixed(1);
-  $('hKpm').textContent = t > 0.5 ? Math.round(G.ok / t * 60) : 0;
+  $('hOk').textContent = G.ok;
+  $('hNg').textContent = G.ng;
+  $('hTime').textContent = elapsed().toFixed(1);
   $('hBar').style.width = (G.qi / G.qs.length * 100) + '%';
 }
 
 // 英語の文字を表示用に（スペースは幅のある空白にする）
 const ch1 = (c, cls) => c === ' ' ? `<span class="${cls} sp">&nbsp;</span>` : `<span class="${cls}">${esc(c)}</span>`;
 const chs = (s, cls) => [...s].map(c => ch1(c, cls)).join('');
+const CARET = '<span class="caret"></span>';
 
-function renderQ(reveal) {
+// 解答欄（入力中の答え）
+function answerHtml(q) {
+  const s = q.input;
+  if (S.cat === 'kanji') {
+    return `<div class="ans kana-ans">${esc(toKana(s))}${CARET}</div><div class="ans-sub">${esc(s) || '読みをローマ字かひらがなで入力'}</div>`;
+  }
+  if (S.cat === 'zh') {
+    return `<div class="choices">${q.choices.map((c, i) => `<button type="button" class="choice" data-choice="${i}"><kbd>${i + 1}</kbd>${esc(c)}</button>`).join('')}</div>`;
+  }
+  if (S.enMode === 'meaning' && S.showHint) {
+    let h = '';
+    const L = Math.max(q.w.length, s.length);
+    for (let i = 0; i < L; i++) {
+      if (i < s.length) h += ch1(s[i], 'd');
+      else if (q.w[i] === ' ') h += ch1(' ', 'h');
+      else if (i === 0) h += `<span class="h">${esc(q.w[0])}</span>`;
+      else h += `<span class="h">_</span>`;
+      if (i === s.length - 1 || (s.length === 0 && i === -1)) h += CARET;
+    }
+    if (!s.length) h = CARET + h;
+    return `<div class="slots" style="--len:${Math.max(8, q.w.length)}">${h}</div>`;
+  }
+  return `<div class="ans en-ans">${chs(s, 'd')}${CARET}</div>`;
+}
+
+function renderQ() {
   const q = G.qs[G.qi];
   let h = '';
   if (S.cat === 'kanji' || S.cat === 'zh') {
-    // 漢字・中国語：読みのガイドは出さず、文字だけを見て打つ
     const zh = S.cat === 'zh';
-    const word = `<div class="q ${zh ? 'zh' : ''}">${esc(q.w)}</div>`;
-    let under = '';
-    if (reveal) {
-      if (q.timeout) under += `<div class="timeout">時間切れ</div>`;
-      if (zh) under += `<div class="kana reveal">${esc(q.py)}</div><div class="roma"><span class="r">${esc(q.t)}</span></div>`;
-      else under += `<div class="kana reveal">${esc(q.r)}</div><div class="roma"><span class="r">${esc(q.units.map(u => u.o[0]).join(''))}</span></div>`;
-      under += `<div class="meaning">${esc(q.m)}</div>`;
-    } else {
-      const typed = zh ? q.t.slice(0, q.pos) : q.parts.join('') + q.buf;
-      under += `<div class="typed roma"><span class="d">${esc(typed) || '&nbsp;'}</span></div>`;
-      if (zh && S.zhMeaning) under += `<div class="meaning">${esc(q.m)}</div>`;
-    }
+    const word = `<div class="q ${zh ? 'zh' : ''}" style="--len:${Math.max(3, [...q.w].length)}">${esc(q.w)}</div>` +
+      (zh && S.zhPinyin ? `<div class="py">${esc(q.py)}</div>` : '');
+    const under = `<div class="qlabel">${zh ? 'この中国語の意味は？' : 'この漢字の読みは？'}</div>` +
+      `<div id="ansBox">${answerHtml(q)}</div>`;
     if (falling()) {
       h = `<div class="sky" id="sky"><div class="drop" id="drop">${word}</div></div>
-        <div class="ground">${under}${reveal ? '' : '<div class="lim"><i id="lim"></i></div>'}</div>`;
+        <div class="ground">${under}<div class="lim"><i id="lim"></i></div></div>`;
     } else {
       h = word + under;
     }
   } else if (S.enMode === 'copy') {
-    h += `<div class="q en">${chs(q.w.slice(0, q.pos), 'd')}${q.pos < q.w.length ? ch1(q.w[q.pos], 'c') : ''}${chs(q.w.slice(q.pos + 1), 'r')}</div>`;
-    if (S.showMeaning || reveal) h += `<div class="meaning">${esc(q.p)}｜${esc(q.m)}</div>`;
+    h += `<div class="q en" style="--len:${Math.max(8, q.w.length)}">${chs(q.w, 'r')}</div>`;
+    if (S.showMeaning) h += `<div class="meaning">${esc(q.p)}｜${esc(q.m)}</div>`;
+    h += `<div id="ansBox">${answerHtml(q)}</div>`;
   } else {
-    h += `<div class="q ja">${esc(q.m)}</div><div class="meaning">${esc(q.p)}</div>`;
-    if (reveal) {
-      h += `<div class="slots reveal">${esc(q.w)}</div>`;
-    } else if (S.showHint) {
-      let s = '';
-      for (let i = 0; i < q.w.length; i++) {
-        if (i < q.pos) s += ch1(q.w[i], 'd');
-        else if (q.w[i] === ' ') s += ch1(' ', 'h');
-        else if (i === 0) s += `<span class="h">${esc(q.w[0])}</span>`;
-        else s += `<span class="h">_</span>`;
-      }
-      h += `<div class="slots">${s}</div>`;
-    } else {
-      h += `<div class="slots">${chs(q.w.slice(0, q.pos), 'd')}<span class="h">_</span></div>`;
-    }
+    h += `<div class="qlabel">この意味の英語は？</div><div class="q ja">${esc(q.m)}</div><div class="meaning">${esc(q.p)}</div>`;
+    h += `<div id="ansBox">${answerHtml(q)}</div>`;
   }
   $('stage').innerHTML = h;
   if (falling()) positionDrop();
+}
+function renderAnswer() { const q = G.qs[G.qi], b = $('ansBox'); if (b) b.innerHTML = answerHtml(q); }
+
+// 正解・不正解の表示
+function renderFeedback(q) {
+  const ok = q.result === 'ok';
+  const head = ok ? '<div class="judge ok">○ 正解</div>'
+    : `<div class="judge ng">× ${q.result === 'timeout' ? '時間切れ' : q.result === 'skip' ? 'わからない' : '不正解'}</div>`;
+  let ans, yours = '';
+  if (S.cat === 'kanji') {
+    ans = `<div class="q fbq" style="--len:${Math.max(3, [...q.w].length)}">${esc(q.w)}</div><div class="kana reveal">${esc(q.r)}</div>`;
+    if (q.result === 'ng') yours = `<div class="yours">あなたの答え：${esc(toKanaFinal(q.input))}（${esc(q.input)}）</div>`;
+  } else if (S.cat === 'zh') {
+    ans = `<div class="q zh fbq" style="--len:${Math.max(3, [...q.w].length)}">${esc(q.w)}</div><div class="kana reveal">${esc(q.py)}</div>`;
+    if (q.result === 'ng') yours = `<div class="yours">あなたの答え：${esc(q.choices[+q.input])}</div>`;
+  } else {
+    ans = `<div class="q en fbq" style="--len:${Math.max(8, q.w.length)}">${chs(q.w, 'd')}</div>`;
+    if (q.result === 'ng') yours = `<div class="yours">あなたの答え：${esc(q.input)}</div>`;
+  }
+  $('card').classList.remove('fall');
+  $('stage').innerHTML = `<div class="fb">${head}${ans}<div class="meaning">${esc(q.p ? q.p + '｜' : '')}${esc(q.m)}</div>${yours}
+    <div class="fbnext">Enter で次へ</div></div>`;
 }
 
 // 落下の位置を経過時間から決める
@@ -542,10 +655,8 @@ function positionDrop() {
   const q = G && G.qs[G.qi], sky = $('sky'), drop = $('drop');
   if (!q || !sky || !drop) return 0;
   const p = Math.min(1, (performance.now() - q.start) / q.limit);
-  if (!G.lock || q.timeout) {
-    const room = Math.max(0, sky.clientHeight - drop.offsetHeight - 6);
-    drop.style.top = (q.timeout ? room : p * room) + 'px';
-  }
+  const room = Math.max(0, sky.clientHeight - drop.offsetHeight - 6);
+  drop.style.top = (p * room) + 'px';
   drop.classList.toggle('danger', p > 0.75);
   const lim = $('lim');
   if (lim) { lim.style.width = ((1 - p) * 100) + '%'; lim.classList.toggle('danger', p > 0.75); }
@@ -553,7 +664,7 @@ function positionDrop() {
 }
 function fallStep() {
   if (!G || screen !== 'play' || !falling() || G.lock) return;
-  if (positionDrop() >= 1) revealAndNext(true);
+  if (positionDrop() >= 1) answer('timeout');
 }
 function fallLoop() {
   if (!G || screen !== 'play' || !falling()) return;
@@ -586,70 +697,63 @@ function keyFromEvent(e) {
 }
 
 function keyIn(raw) {
-  for (const ch of normalizeInput(raw)) keyOne(ch);
-}
-function keyOne(ch) {
   if (!G || G.lock || screen !== 'play') return;
-  if (!/^[a-z\-' ]$/.test(ch)) return;
-  if (ch === ' ' && S.cat !== 'en') return;          // スペースは英語の熟語だけで使う
   const q = G.qs[G.qi];
-  let good;
-  if (S.cat === 'kanji') good = kanaStep(q, ch);
-  else {
-    const want = q.t[q.pos];
-    good = want === ch || (S.cat === 'zh' && want === 'v' && ch === 'u');   // ü は v でも u でもよい
-    if (good) q.pos++;
-    else {
-      const label = want === ' ' ? 'スペース' : S.cat === 'zh' && want === 'v' ? 'v（ü）' : want;
-      const k = `${q.pos + 1}文字目の「${label}」`; q.missAt[k] = (q.missAt[k] || 0) + 1;
-    }
+  let added = false;
+  for (const ch of normalizeInput(raw)) {
+    if (!/^[a-z\-' ]$/.test(ch)) continue;
+    if (ch === ' ' && (S.cat !== 'en' || !q.input || q.input.endsWith(' '))) continue;   // スペースは英語の熟語の区切りだけ
+    if (q.input.length >= 60) break;
+    q.input += ch; added = true;
   }
-  if (good) G.ok++; else { G.miss++; q.miss++; missFx(); }
-  const done = S.cat === 'kanji' ? q.ui >= q.units.length : q.pos >= q.t.length;
-  if (done) nextQ(); else renderQ();
+  if (added) renderAnswer();
+}
+function backspace() {
+  if (!G || G.lock || screen !== 'play') return;
+  const q = G.qs[G.qi];
+  q.input = q.input.slice(0, -1);
+  renderAnswer();
+}
+function submit() {
+  if (!G || screen !== 'play') return;
+  if (G.fb) return advance();
+  if (G.lock) return;
+  const q = G.qs[G.qi];
+  if (!q.input.trim()) return;
+  answer(judge(q) ? 'ok' : 'ng');
+}
+// 解答を確定する（ok / ng / skip / timeout）
+function answer(result) {
+  if (!G || G.lock || screen !== 'play') return;
+  const q = G.qs[G.qi];
+  q.result = result;
+  q.sec = (performance.now() - q.start) / 1000;
+  if (result === 'ok') G.ok++; else { G.ng++; missFx(); }
+  G.lock = true; G.fb = true;
+  renderFeedback(q);
   updateHud();
+  const g = G, i = G.qi;
+  clearTimeout(G.wait);
+  G.wait = setTimeout(() => { if (G === g && G.qi === i && G.fb) advance(); }, result === 'ok' ? 900 : 2600);
 }
-
-function kanaStep(q, ch) {
-  const u = q.units[q.ui];
-  if (!u) return false;
-  const nb = q.buf + ch;
-  const cand = u.o.filter(s => s.startsWith(nb));
-  if (cand.length) {
-    q.buf = nb;
-    if (cand.length === 1 && cand[0] === nb) { q.parts.push(nb); q.buf = ''; q.ui++; }
-    return true;
-  }
-  if (q.buf && u.o.includes(q.buf)) {           // 「ん」を n 一つで確定して次へ
-    q.parts.push(q.buf); q.buf = ''; q.ui++;
-    if (q.ui < q.units.length) {
-      const ok = kanaStep(q, ch);
-      if (ok) return true;
-    }
-    recMiss(q, q.units[q.ui]); return false;
-  }
-  recMiss(q, u); return false;
-}
-function recMiss(q, u) { if (!u) return; const k = `「${u.k}」`; q.missAt[k] = (q.missAt[k] || 0) + 1; }
-
-function nextQ() {
+function advance() {
+  if (!G || !G.fb) return;
+  clearTimeout(G.wait);
+  G.fb = false;
   G.qi++;
   if (G.qi >= G.qs.length) return finish();
+  if (falling()) $('card').classList.add('fall');
   activate(); updateHud();
 }
-
-// 答えを見せてから次へ（「わからない」または時間切れ）
-function revealAndNext(timeout) {
-  if (!G || G.lock || screen !== 'play') return;
+// 4択（中国語）：番号キーかクリックで選ぶ
+function choose(i) {
+  if (!G || G.lock || screen !== 'play' || S.cat !== 'zh') return;
   const q = G.qs[G.qi];
-  q.skipped = true;
-  q.timeout = !!timeout;
-  G.lock = true;
-  renderQ(true);
-  const g = G;
-  setTimeout(() => { if (G !== g || screen !== 'play') return; G.lock = false; nextQ(); }, timeout ? 2000 : 1600);
+  if (!(i >= 0 && i < q.choices.length)) return;
+  q.input = String(i);
+  answer(judge(q) ? 'ok' : 'ng');
 }
-function skipQ() { revealAndNext(false); }
+function skipQ() { if (G && G.fb) return advance(); answer('skip'); }
 
 function finish() {
   G.t1 = performance.now();
@@ -673,6 +777,12 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'Escape') { e.preventDefault(); skipQ(); return; }
+  if (S.cat === 'zh') {
+    const m = /^(?:Digit|Numpad)([1-4])$/.exec(e.code) || /^([1-4])$/.exec(e.key);
+    if (m) { e.preventDefault(); choose(+m[1] - 1); return; }
+  }
+  if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); lastCode = performance.now(); submit(); return; }
+  if (e.key === 'Backspace' || e.code === 'Backspace') { e.preventDefault(); lastCode = performance.now(); backspace(); return; }
   // IME オン時は key が "Process" になるので、物理キー（code）から文字を取る
   if (e.key === 'Process' || e.key === 'Unidentified' || e.isComposing) {
     const k = keyFromEvent(e);
@@ -695,34 +805,35 @@ $('sink').addEventListener('compositionend', e => {
   e.target.value = '';
   if (!codeHandled()) keyIn(v);
 });
-$('card').addEventListener('click', focusSink);
+$('card').addEventListener('click', e => {
+  const b = e.target.closest('[data-choice]');
+  if (b) { choose(+b.dataset.choice); return; }
+  focusSink();
+});
+$('answerBtn').addEventListener('click', () => { submit(); focusSink(); });
 $('skipBtn').addEventListener('click', () => { skipQ(); focusSink(); });
-$('quitBtn').addEventListener('click', () => { clearInterval(tick); G = null; show('setup'); renderSetup(); });
-if (TOUCH) $('footHint').textContent = 'カードをタップするとキーボードが開きます（ローマ字・かなどちらでも可）';
+$('quitBtn').addEventListener('click', () => { clearInterval(tick); if (G) clearTimeout(G.wait); G = null; show('setup'); renderSetup(); });
+if (TOUCH) $('footHint').textContent = 'カードをタップするとキーボードが開きます。答えを入力して「解答」';
 
 /* ============ リザルト ============ */
-function rankOf(kpm, acc) {
-  const s = kpm * Math.pow(acc / 100, 2);
-  return s >= 330 ? 'S' : s >= 250 ? 'A' : s >= 170 ? 'B' : s >= 100 ? 'C' : 'D';
-}
+function rankOf(acc) { return acc >= 100 ? 'S' : acc >= 80 ? 'A' : acc >= 60 ? 'B' : acc >= 40 ? 'C' : 'D'; }
 
 function renderResult() {
   const t = elapsed();
-  const kpm = t > 0 ? Math.round(G.ok / t * 60) : 0;
-  const acc = G.ok + G.miss ? Math.round(G.ok / (G.ok + G.miss) * 1000) / 10 : 0;
-  const skipped = G.qs.filter(q => q.skipped).length;
-  const wrong = G.qs.filter(q => q.miss > 0 || q.skipped);
-  const clean = G.qs.length - wrong.length;
-  const rank = skipped ? (rankOf(kpm, acc) === 'S' ? 'A' : rankOf(kpm, acc)) : rankOf(kpm, acc);
+  const n = G.qs.length;
+  const acc = n ? Math.round(G.ok / n * 1000) / 10 : 0;
+  const rank = rankOf(acc);
+  const avg = n ? (G.qs.reduce((a, q) => a + (q.sec || 0), 0) / n) : 0;
+  const wrong = G.qs.filter(q => q.result !== 'ok');
+  const time = Math.round(t * 10) / 10;
 
   let newBest = false;
   if (!G.review) {
     const all = store.get('dojo.best', {});
     const key = modeKey() + '-' + S.level;
-    const order = 'DCBAS';
     const prev = all[key];
-    if (!prev || order.indexOf(rank) > order.indexOf(prev.rank) || (rank === prev.rank && kpm > prev.kpm)) {
-      all[key] = { rank, kpm, acc }; store.set('dojo.best', all); newBest = true;
+    if (!prev || prev.ok == null || acc > prev.acc || (acc === prev.acc && time < prev.time)) {
+      all[key] = { rank, ok: G.ok, n, acc, time }; store.set('dojo.best', all); newBest = true;
     }
   }
 
@@ -730,50 +841,48 @@ function renderResult() {
   <div class="rank">
     <div class="big" aria-label="ランク ${rank}">${rank}</div>
     <div class="stats">
-      <div><small>打鍵/分</small><b>${kpm}</b></div>
-      <div><small>正確率</small><b>${acc}%</b></div>
+      <div><small>正解</small><b>${G.ok}/${n}</b></div>
+      <div><small>正答率</small><b>${acc}%</b></div>
       <div><small>時間</small><b>${t.toFixed(1)}秒</b></div>
-      <div><small>ミス</small><b>${G.miss}</b></div>
-      <div><small>ノーミス</small><b>${clean}/${G.qs.length}</b></div>
+      <div><small>1問あたり</small><b>${avg.toFixed(1)}秒</b></div>
     </div>
   </div>
   <div class="best">${esc(modeLabel())} ・ Lv.${S.level}${G.review ? '（復習）' : ''}${newBest && !G.review ? ' <span class="newbest">自己ベスト更新</span>' : ''}</div>
   <section class="panel">
     <h2>間違えた問題の解説（${wrong.length}問）</h2>`;
   if (!wrong.length) {
-    h += `<div class="perfect">全問ノーミスです。次のレベルにも挑戦してみましょう。</div>`;
+    h += `<div class="perfect">全問正解です。次のレベルにも挑戦してみましょう。</div>`;
   } else {
     h += `<div class="mlist">` + wrong.map(q => {
-      const errs = Object.entries(q.missAt).map(([k, n]) => `${k}で${n}回`);
-      const why = (q.timeout ? ['時間切れ'] : q.skipped ? ['わからないでスキップ'] : []).concat(errs).join('、');
+      const why = q.result === 'timeout' ? '時間切れ' : q.result === 'skip' ? 'わからない'
+        : 'あなたの答え：' + (S.cat === 'kanji' ? `${toKanaFinal(q.input)}（${q.input}）` : S.cat === 'zh' ? q.choices[+q.input] : q.input);
       if (S.cat === 'zh') {
         return `<article class="mcard">
-          <div class="mhead"><span class="w zh">${esc(q.w)}</span><span class="rd">${esc(q.py)}</span><span class="pos">${esc(q.t)}</span></div>
+          <div class="mhead"><span class="w zh">${esc(q.w)}</span><span class="rd">${esc(q.py)}</span></div>
           <div class="mmean">${esc(q.m)}</div>
           <div class="mnote">${esc(q.n)}</div>
-          <div class="myerr">あなたのミス：${esc(why)}</div>
+          <div class="myerr">${esc(why)}</div>
         </article>`;
       }
       if (S.cat === 'kanji') {
-        const roma = q.units.map(u => u.o[0]).join('');
         return `<article class="mcard">
-          <div class="mhead"><span class="w">${esc(q.w)}</span><span class="rd">${esc(q.r)}</span><span class="pos">${esc(roma)}</span></div>
+          <div class="mhead"><span class="w">${esc(q.w)}</span><span class="rd">${esc(q.r)}</span><span class="pos">${esc(q.roma)}</span></div>
           <div class="mmean">${esc(q.m)}</div>
           <div class="mnote">${esc(q.n)}</div>
-          <div class="myerr">あなたのミス：${esc(why)}</div>
+          <div class="myerr">${esc(why)}</div>
         </article>`;
       }
       return `<article class="mcard">
         <div class="mhead"><span class="w en">${esc(q.w)}</span><span class="rd">${esc(q.m)}</span><span class="pos">${esc(q.p)}</span></div>
         <div class="mnote">${esc(q.n)}</div>
         <div class="mex">${esc(q.ex)}<span>${esc(q.exj)}</span></div>
-        <div class="myerr">あなたのミス：${esc(why)}</div>
+        <div class="myerr">${esc(why)}</div>
       </article>`;
     }).join('') + `</div>`;
   }
   h += `</section>`;
-  const okq = G.qs.filter(q => !(q.miss > 0 || q.skipped));
-  if (okq.length) h += `<div class="okrow">ノーミスで打てた問題：${okq.map(q => `<span>${esc(q.w)}</span>`).join('')}</div>`;
+  const okq = G.qs.filter(q => q.result === 'ok');
+  if (okq.length) h += `<div class="okrow">正解した問題：${okq.map(q => `<span>${esc(q.w)}</span>`).join('')}</div>`;
   h += `<div class="actions">
     <button class="btn" type="button" id="againBtn">もう一度<kbd>Enter</kbd></button>
     ${wrong.length ? `<button class="btn ghost" type="button" id="reviewBtn">間違えた問題だけ復習</button>` : ''}
